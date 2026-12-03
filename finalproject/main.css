@@ -1,0 +1,307 @@
+
+/* google font*/
+
+@import url('https://fonts.googleapis.com/css2?family=Luxurious+Roman&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Meddon&family=Quicksand:wght@300..700&family=Space+Grotesk:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baskervville+SC:wght@400..700&family=Meddon&family=Quicksand:wght@300..700&family=Space+Grotesk:wght@300..700&family=Spinnaker&display=swap');
+
+
+/* variables */
+:root{ /* now accessible to all the rule sets*/
+  --offwhite-color: rgb(241, 243, 233);
+  --accent-color: rgb(159, 158, 193);
+}
+
+body {
+  background-color: var(--offwhite-color);
+  font-family: 'Luxurious Roman', serif;
+  font-style: normal;
+  font-weight: 400;
+  margin: 0;
+
+  
+}
+
+
+#container{
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 350px auto 1fr;
+
+}
+
+h1{
+    color: var(--offwhite-color);
+    font-size: 30px;
+    text-align: center;
+    
+    /*font-family: 'Meddon', sanss-serif;*/
+}
+
+header{
+    grid-column: 1;
+    grid-row: 1;
+
+    background-image: url("images/luce.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: saturate(70%) brightness(110%);
+    height: 350px;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin: 20px auto;
+    width: 90%;
+   
+}
+
+nav{ 
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+  gap: 1em;
+}
+
+article{
+  line-height: 2em;
+}
+
+h2{
+  color: var(--accent-color);
+} 
+
+
+footer{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+
+.logo-link .site-logo {
+    display: block;
+    width: 120px;
+    height: auto;
+    fill: var(--accent-color);
+    transition: fill 0.3s ease, transform 0.3s ease;
+}
+
+.logo-link:active .site-logo path,
+.logo-link:active .site-logo circle {
+    fill: #89829a;
+}
+
+figure{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align:center;
+   
+}
+
+figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    
+}
+
+figure p{
+    text-align:center;
+}
+
+.introduction {
+    grid-column: 1;
+    text-align: center;
+    padding: 30px;
+    max-width: 300px;
+    margin: 20px auto;
+}
+
+.quote {
+    grid-column: 1;
+    font-style: italic;
+    text-align: center;
+    color: #56517a;
+    padding: 30px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.artists{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+}
+.artists img {
+    display: block;
+    width: 100%;
+    max-width: 20em;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 10em 10em 0 0;
+    margin: 0 auto;
+}
+
+.artists p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.portrait{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-left: 60px;
+}
+
+/*
+a.artists:hover {
+  filter: grayscale(80%);
+
+}
+  */
+
+a.artists:active {
+  opacity: 0.6;
+}
+
+/*link styling*/
+a:link, a:visited {
+  color: black;
+  text-decoration: none;
+ 
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+a:active {
+  
+}
+
+
+@media (min-width: 70em)
+{
+    main {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 25px;
+        margin: 40px auto;
+        width: 90%;
+
+    }
+
+    .introduction, .quote{
+        grid-column: 1/4;
+    }
+
+    figure {
+        grid-column: 1/4;
+        max-width: 800px;
+        width: 100%;
+        justify-self: center;
+    }
+   
+}
+
+@media (min-width: 45em)
+{
+    h1 {
+        font-size: 45px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+}
+
+
+@media only screen and (prefers-color-scheme: dark)
+{
+  body{
+     background-color: #201f28;
+     color: white; 
+  }
+
+  .quote{
+    color: var(--accent-color);
+  }
+
+  a:link, a:visited{
+    color: white;
+  }
+
+  a:hover{
+    color: var(--accent-color);
+  }
+
+  
+  
+}
+
+
+/* lightbox stuff trying out for expanding images  */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.9);
+
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.lightbox-image {
+    max-width: 90%;
+    max-height: 90%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: var(--accent-color);
+}
+
+
+
+
+
