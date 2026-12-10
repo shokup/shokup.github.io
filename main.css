@@ -1,9 +1,8 @@
-
 /* GOOGLE FONTS */
 @import url('https://fonts.googleapis.com/css2?family=Luxurious+Roman&family=Meddon&family=Quicksand:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Baskervville+SC&family=Spinnaker&display=swap');
 
 
-
+/* COLOUR PALETTE */
 :root {
     --offwhite-color: #fffafb;
     --accent-color: #4d40d6;
@@ -13,7 +12,7 @@
 }
 
 
-
+/* GENERAL PAGE STYLING */
 * {
     box-sizing: border-box;
 }
@@ -41,7 +40,7 @@ body {
 }
 
 
-/* for the large bubble things in the background*/
+/* ORGANIC BACKGROUND SHAPES */
 body::before {
     content: "";
     position: fixed;
@@ -69,22 +68,15 @@ body::after {
 }
 
 
-/* header */
+/* HEADER */
 header {
     position: relative;
     text-align: center;
     padding: 50px 0 30px;
 }
 
-header img {
-    width: 100%;
-    max-height: 350px;
-    object-fit: cover;
-    border-radius: 20px;
-}
 
-
-/* navigation */
+/* NAVIGATION */
 nav {
     display: flex;
     flex-direction: column;
@@ -109,12 +101,20 @@ nav a:hover {
 }
 
 
-
+/* MAIN CONTENT */
 main {
     display: grid;
     grid-template-columns: 1fr;
     gap: 35px;
     padding: 30px 0;
+}
+
+main > * {
+    min-width: 0;
+}
+
+.introduction {
+    grid-column: 1 / -1;
 }
 
 h1, h2, h3 {
@@ -145,7 +145,9 @@ p {
     color: var(--text-color);
 }
 
-/* CARDS (all pages) */.work-grid {
+
+/* CARDS (portfolio, games, 3D art) */
+.work-grid {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 500px));
@@ -160,43 +162,79 @@ p {
     text-align: center;
     text-decoration: none;
     color: var(--accent-color);
+    background-color: var(--lavender-color);
+    border-radius: 22px;
+    padding: 15px;
 }
 
 .artists img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
     margin: 0 auto;
+    border-radius: 15px;
 }
+
+/* label under the category cards on the portfolio page */
 a.artists p {
+    margin: 12px 0 0;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     letter-spacing: 1px;
 }
 
-main > * {
-    min-width: 0;
+
+a.button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 24px;
+    border: 2px solid var(--accent-color);
+    border-radius: 999px;
+    background-color: var(--offwhite-color);
+    color: var(--accent-color);
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-.introduction {
-    grid-column: 1 / -1;
+a.button:hover {
+    background-color: var(--accent-light);
+    border-color: var(--accent-light);
+    color: var(--offwhite-color);
 }
 
 
-/* ABOUT PAGE IMAGE */
-.portrait {
-    width: 100%;
-    max-width: 400px;
-    height: auto;
+
+.work-grid.collage {
     display: block;
-    margin: 20px auto;
+    column-count: 2;
+    column-gap: 20px;
+}
+
+.collage .artists {
+    max-width: none;
+    margin-bottom: 20px;
+    padding: 0;
+    background: none;
+    break-inside: avoid;
+}
+
+
+.portrait {
+    width: 400px;
+    height: auto;
+    float: left;
+    margin: 0 25px 15px 0;
     border-radius: 20px;
 }
 
 
-/* SOCIAL MEDIA ICONS */
+
+/* social links*/
+
 .social-links {
     position: absolute;
     top: 25px;
@@ -218,13 +256,18 @@ main > * {
     color: var(--offwhite-color);
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease;
 }
 
 .social-links svg {
     width: 19px;
     height: 19px;
     pointer-events: none;
+}
+
+.social-links a[aria-label="itch.io"] svg {
+    width: 21px;
+    height: 21px;
 }
 
 .social-links a:hover {
@@ -244,42 +287,115 @@ footer img {
     height: auto;
 }
 
-.artists {
+/* logo footer*/
+
+.logo-link {
+    display: inline-block;
+    color: var(--accent-color);         
+    transition: color 0.3s ease;
+}
+
+.logo-link:hover {
+    color: var(--accent-light);         
+}
+
+.logo-link svg {
+    display: block;
+    width: 100px;
+    height: auto;
+}
+
+.logo-link svg * {
+    fill: currentColor;
+}
+
+
+/* ABOUT ME SECTIONS */
+
+.about-section {
     background-color: var(--lavender-color);
-    border-radius: 22px;
-    padding: 15px;
+    border-radius: 25px;
+    padding: 30px;
+    margin: 30px 0;
 }
 
-.artists img {
+.about-section h2 {
+    margin-top: 0;
+}
+
+/* SKILLS */
+
+.about-skills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.about-skill {
+    background-color: var(--offwhite-color);
     border-radius: 15px;
+    padding: 15px;
+    text-align: center;
 }
 
-/* Collage layout for the artworks page */
-.work-grid.collage {
-    display: block;
-    column-count: 2;
-    column-gap: 20px;
+/* RESUME BUTTON */
+
+.about-button {
+    display: inline-block;
+    background-color: var(--offwhite-color);
+    color: var(--text-color);
+    padding: 12px 22px;
+    border-radius: 20px;
+    text-decoration: none;
+    margin-top: 10px;
 }
 
-.collage .artists {
+.about-button:hover {
+    opacity: 0.8;
+}
+.resume-image {
     width: 100%;
-    max-width: none;
-    margin-bottom: 20px;
-    break-inside: avoid;   /* keeps each piece and its caption together */
+    max-width: 950px;
+    margin: 30px auto;
+    text-align: center;
 }
 
-.collage .artists img {
+.resume-image img {
     width: 100%;
-    height: auto;          /* each piece keeps its own proportions */
-    aspect-ratio: auto;
+    height: auto;
     display: block;
+    margin: 0 auto;
+    border-radius: 10px;
 }
+
+
+
+.introduction h2 {
+    text-align: center;
+}
+
+.welcome-text{
+    text-align: center;
+    
+}
+
+.button {
+    transition: transform 0.2s ease;
+}
+
+/* MOBILE */
 
 @media screen and (max-width: 600px) {
-    .work-grid.collage {
-        column-count: 1;
+    .about-section {
+        padding: 20px;
+    }
+
+    .about-skills {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
+
+
 
 
 /* RESPONSIVE DESIGN */
@@ -295,6 +411,7 @@ footer img {
         grid-template-columns: 1fr 1fr;
         align-items: start;
     }
+
 }
 
 @media screen and (max-width: 600px) {
@@ -321,4 +438,20 @@ footer img {
     #container {
         width: 92%;
     }
+
+    .work-grid.collage {
+        column-count: 1;
+    }
+
+    
+
+}
+
+/* Dark color scheme */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #9995e0;
+        
+    }
+    
 }
